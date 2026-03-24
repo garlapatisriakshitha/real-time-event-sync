@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1>Admin Dashboard</h1>
+
+<div class="dashboard">
+    <div class="card">
+        <h2>Total Events</h2>
+        <p id="totalEvents">0</p>
+    </div>
+</div>
+
+<canvas id="eventChart" width="400" height="200"></canvas>
+
+<script>
+fetch("/totalEvents")
+.then(res => res.json())
+.then(data => {
+    document.getElementById("totalEvents").innerText = data.total;
+});
+
+fetch("/categoryStats")
+.then(res => res.json())
+.then(data => {
+    const labels = data.map(item => item.category);
+    const counts = data.map(item => item.count);
+
+    new Chart(document.getElementById("eventChart"), {
+        type: "bar",
+        data: {
+            labels: labels,
+            datasets: [{
+                label: "Events by Category",
+                data: counts
+            }]
+        }
+    });
+});
+</script>
+
+</body>
+</html>

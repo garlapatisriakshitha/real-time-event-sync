@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard | Event Sync</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>Event Sync Dashboard</h2>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<div class="container">
+
+    <div class="event-form">
+        <input type="text" id="name" placeholder="Event Name">
+        <textarea id="description" placeholder="Event Description"></textarea>
+        <select id="status">
+            <option value="Upcoming">Upcoming</option>
+            <option value="Ongoing">Ongoing</option>
+            <option value="Completed">Completed</option>
+        </select>
+        <input type="date" id="event_date" placeholder="Event Date">
+        <button onclick="addEvent()">Add Event</button>
+    </div>
+
+    <div id="events" class="event-list"></div>
+
+</div>
+
+<!-- Edit Modal -->
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <h3>Edit Event</h3>
+        <input type="text" id="editName" placeholder="Event Name">
+        <textarea id="editDescription" placeholder="Event Description"></textarea>
+        <select id="editStatus">
+            <option value="Upcoming">Upcoming</option>
+            <option value="Ongoing">Ongoing</option>
+            <option value="Completed">Completed</option>
+        </select>
+        <input type="date" id="editDate">
+        <button onclick="submitEdit()">Save</button>
+        <button onclick="closeModal()">Cancel</button>
+    </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
